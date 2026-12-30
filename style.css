@@ -1,0 +1,18 @@
+
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#10151c;color:#eef2f6;line-height:1.65}
+a{color:#ffb454}header{position:sticky;top:0;background:rgba(13,18,25,.96);border-bottom:1px solid #263242;z-index:10}
+.nav{max-width:1120px;margin:auto;display:flex;gap:18px;align-items:center;padding:14px 20px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.12em;color:#fff;text-decoration:none;font-size:20px}.brand span{color:#ffb454}
+.nav nav{display:flex;gap:14px;flex-wrap:wrap}.nav nav a{color:#dbe6f2;text-decoration:none;font-size:15px}.nav nav a:hover{color:#ffb454}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}.hero{position:relative;border-radius:20px;overflow:hidden;margin-bottom:28px}
+.hero img{width:100%;height:460px;object-fit:cover;display:block;filter:brightness(.72)}
+.heroText{position:absolute;left:0;right:0;bottom:0;padding:34px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+h1{font-size:clamp(32px,6vw,58px);line-height:1.05;margin:.2em 0}h2{margin-top:1.6em}h3{margin-top:1.3em}
+.btn{display:inline-block;background:#ff8a1e;color:#161006!important;font-weight:800;padding:14px 26px;border-radius:999px;text-decoration:none;margin:8px 8px 8px 0}
+.btn.secondary{background:#223146;color:#fff!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#182231;border:1px solid #2a3a50;border-radius:16px;padding:22px}.card h3{margin-top:0}.card a{text-decoration:none}
+.meta{color:#9fb2c7;font-size:14px}.ad{margin:30px 0;padding:26px;border:1px dashed #53677f;border-radius:14px;text-align:center;color:#9fb2c7;background:#141d29}
+.ad small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:11px}table{width:100%;border-collapse:collapse;margin:18px 0}
+td,th{border:1px solid #2a3a50;padding:10px;text-align:left}th{background:#1d2a3d}kbd{background:#26364c;padding:2px 8px;border-radius:6px}
+footer{border-top:1px solid #263242;padding:28px 20px;text-align:center;color:#9fb2c7}footer a{margin:0 8px}
+@media(max-width:640px){.hero img{height:340px}.heroText{padding:22px}}

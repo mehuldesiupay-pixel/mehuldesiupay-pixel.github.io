@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mehuldocs3-netizen.github.io/sitemap.xml
