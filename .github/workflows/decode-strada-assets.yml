@@ -1,0 +1,48 @@
+name: Decode STRADA assets
+on:
+  push:
+    paths: ["**/*.b64.*"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode and validate base64 assets
+        run: |
+          python3 - <<'PYEOF'
+          import pathlib, base64, collections, re, sys
+          groups=collections.defaultdict(list)
+          for p in pathlib.Path('.').rglob('*.b64.*'):
+              if '.git' in p.parts: continue
+              m=re.match(r'^(.*)\.b64\.(\d+)$', str(p))
+              if m: groups[m.group(1)].append((int(m.group(2)),p))
+          if not groups:
+              print('no chunks found'); sys.exit(0)
+          for base,parts in sorted(groups.items()):
+              parts.sort()
+              nums=[n for n,_ in parts]
+              if nums != list(range(1,len(parts)+1)):
+                  print('chunk numbering error',base,nums); sys.exit(1)
+              data=b''.join(p.read_bytes() for _,p in parts)
+              raw=base64.b64decode(data, validate=True)
+              if not raw:
+                  print('empty decode',base); sys.exit(1)
+              out=pathlib.Path(base); out.parent.mkdir(parents=True,exist_ok=True)
+              out.write_bytes(raw)
+              if out.stat().st_size != len(raw):
+                  print('size mismatch',base); sys.exit(1)
+              for _,p in parts: p.unlink()
+              print('decoded',base,len(raw))
+          print('decoded total',len(groups),'files')
+          PYEOF
+      - name: Commit decoded files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "Decode STRADA binary assets"
+          git push
